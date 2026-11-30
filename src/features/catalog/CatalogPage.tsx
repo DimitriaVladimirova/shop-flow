@@ -9,6 +9,8 @@ import { findGroup } from './findGroup';
 import { CategoryNav } from './CategoryNav';
 import { useSearchParams } from 'react-router';
 import { Select } from '../../shared/ui/Select';
+import { useDebouncedValue } from '../../shared/lib/useDebouncedValue';
+import { Input } from '../../shared/ui/Input';
 
 const PAGE_SIZE = 8;
 
@@ -20,9 +22,17 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Number(searchParams.get('page')) || 1;
   const sort = searchParams.get('sort') ?? '';
+  const q = searchParams.get('q') ?? '';
+  const debouncedQ = useDebouncedValue(q, 300);
   const groups = useGroups();
   const products = useProducts(
-    { group: groupSlug, sort: sort || undefined, page, pageSize: PAGE_SIZE },
+    {
+      group: groupSlug,
+      q: debouncedQ || undefined,
+      sort: sort || undefined,
+      page,
+      pageSize: PAGE_SIZE,
+    },
     { enabled: !groupSlug || groups.isSuccess },
   );
 
@@ -34,7 +44,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
     });
   }
 
-  function setFilter(key: string, value: string) {
+  function setFilter(key: string, value: string, options?: { replace: boolean }) {
     setSearchParams((current) => {
       const next = new URLSearchParams(current);
       if (value) {
@@ -44,7 +54,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
       }
       next.delete('page');
       return next;
-    });
+    }, options);
   }
 
   function renderContent() {
@@ -76,6 +86,19 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
     }
 
     if (products.data.items.length === 0) {
+      if (debouncedQ) {
+        return (
+          <EmptyState
+            title={`No products match ${debouncedQ}`}
+            description="Try a different word, or check spelling."
+            action={
+              <Button variant="outline" onClick={() => setFilter('q', '')}>
+                Clear search
+              </Button>
+            }
+          />
+        );
+      }
       return (
         <EmptyState
           title="No products yet"
@@ -110,7 +133,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
     <section className="mx-auto max-w-6xl px-6 py-12">
       <div className="mb-8 flex flex-col gap-6">
         <CategoryNav />
-        <div className="flex justify-end">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <Select
             label="Sort by"
             value={sort}
@@ -122,6 +145,14 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
             <option value="price_desc">Price: high to low</option>
             <option value="name">Name: A to Z</option>
           </Select>
+          <Input
+            label="Search"
+            type="search"
+            placeholder="Search products..."
+            value={q}
+            onChange={(event) => setFilter('q', event.target.value, { replace: q !== '' })}
+            className="md:w-80"
+          />
         </div>
       </div>
       {renderContent()}
