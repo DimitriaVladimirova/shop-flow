@@ -17,6 +17,14 @@ export function fetchProducts(params: ProductsParams = {}) {
     search.set('group', params.group);
   }
 
+  if (params.q) {
+    search.set('q', params.q);
+  }
+
+  if (params.sort) {
+    search.set('sort', params.sort);
+  }
+
   const query = search.toString();
   const url = query ? `/api/products?${query}` : '/api/products';
 

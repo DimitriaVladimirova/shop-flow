@@ -11,4 +11,6 @@ export type ProductsParams = {
   page?: number;
   pageSize?: number;
   group?: string;
+  q?: string;
+  sort?: string;
 };

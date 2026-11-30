@@ -8,6 +8,7 @@ import { Pagination } from '../../shared/ui/Pagination';
 import { findGroup } from './findGroup';
 import { CategoryNav } from './CategoryNav';
 import { useSearchParams } from 'react-router';
+import { Select } from '../../shared/ui/Select';
 
 const PAGE_SIZE = 8;
 
@@ -18,9 +19,10 @@ type CatalogPageProps = {
 export function CatalogPage({ groupSlug }: CatalogPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Number(searchParams.get('page')) || 1;
+  const sort = searchParams.get('sort') ?? '';
   const groups = useGroups();
   const products = useProducts(
-    { group: groupSlug, page, pageSize: PAGE_SIZE },
+    { group: groupSlug, sort: sort || undefined, page, pageSize: PAGE_SIZE },
     { enabled: !groupSlug || groups.isSuccess },
   );
 
@@ -28,6 +30,19 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
     setSearchParams((current) => {
       const next = new URLSearchParams(current);
       next.set('page', String(newPage));
+      return next;
+    });
+  }
+
+  function setFilter(key: string, value: string) {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) {
+        next.set(key, value);
+      } else {
+        next.delete(key);
+      }
+      next.delete('page');
       return next;
     });
   }
@@ -93,8 +108,21 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-12">
-      <div className="mb-8">
+      <div className="mb-8 flex flex-col gap-6">
         <CategoryNav />
+        <div className="flex justify-end">
+          <Select
+            label="Sort by"
+            value={sort}
+            onChange={(event) => setFilter('sort', event.target.value)}
+            className="w-56"
+          >
+            <option value="">Recommended</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </Select>
+        </div>
       </div>
       {renderContent()}
     </section>
