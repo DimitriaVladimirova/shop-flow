@@ -13,6 +13,7 @@ import { useDebouncedValue } from '../../shared/lib/useDebouncedValue';
 import { Input } from '../../shared/ui/Input';
 
 const PAGE_SIZE = 8;
+const GRID_CLASSES = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4';
 
 type CatalogPageProps = {
   groupSlug?: string;
@@ -64,7 +65,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
           <p role="status" className="sr-only">
             Loading products...
           </p>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className={GRID_CLASSES}>
             {Array.from({ length: PAGE_SIZE }, (_, index) => (
               <ProductCardSkeleton key={index} />
             ))}
@@ -111,9 +112,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
 
     return (
       <>
-        <div
-          className={`grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 ${products.isPlaceholderData ? 'opacity-60' : ''}`}
-        >
+        <div className={`${GRID_CLASSES} ${products.isPlaceholderData ? 'opacity-60' : ''}`}>
           {products.data.items.map((product) => (
             <ProductCard
               key={product.id}
@@ -138,7 +137,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
             label="Sort by"
             value={sort}
             onChange={(event) => setFilter('sort', event.target.value)}
-            className="w-56"
+            className="md:w-56"
           >
             <option value="">Recommended</option>
             <option value="price_asc">Price: low to high</option>

@@ -35,6 +35,14 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the 404 page for an unknown product', async () => {
+    renderWithProviders(<App />, { route: '/p/unicorns' });
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Page not found' }),
+    ).toBeInTheDocument();
+  });
+
   it('shows the products matching a search from the URL', async () => {
     renderWithProviders(<App />, { route: '/shop?q=milk' });
 
