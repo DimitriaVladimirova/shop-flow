@@ -1,22 +1,23 @@
 import { DevUiPage } from './app/DevUiPage';
-import { ResetMockDataButton } from './mocks/ResetMockDataButton';
-import { Header } from './shared/layout/Header';
-import { Footer } from './shared/layout/Footer';
-import { PageHeader } from './shared/layout/PageHeader';
-import { CatalogPage } from './features/catalog/CatalogPage';
+
+import { Routes, Route } from 'react-router';
+import { Layout } from './app/Layout';
+import { ShopPage } from './features/catalog/ShopPage';
+import { NotFoundPage } from './app/NotFoundPage';
+import { ProductPage } from './features/catalog/ProductPage';
 
 function App() {
-  if (import.meta.env.DEV && window.location.pathname === '/dev/ui') {
-    return <DevUiPage />;
-  }
   return (
-    <>
-      <Header />
-      <PageHeader title="Shop" breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Shop' }]} />
-      <CatalogPage />
-      <Footer />
-      {import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true' && <ResetMockDataButton />}
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<ShopPage />} />
+        <Route path="shop" element={<ShopPage />} />
+        <Route path="p/:slug" element={<ProductPage />} />
+        <Route path="c/:groupSlug" element={<ShopPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+      {import.meta.env.DEV && <Route path="dev/ui" element={<DevUiPage />} />}
+    </Routes>
   );
 }
 
