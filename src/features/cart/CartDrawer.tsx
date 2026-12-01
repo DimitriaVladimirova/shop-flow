@@ -1,4 +1,5 @@
 import { Drawer } from '../../shared/ui/Drawer';
+import { CartItemRow } from './CartItemRow';
 import { useCartStore } from './cartStore';
 
 export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -8,9 +9,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
     <Drawer open={open} onClose={onClose} title="Your cart">
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
-          <li key={item.productId}>
-            {item.name} x {item.quantity}
-          </li>
+          <CartItemRow key={item.productId} item={item} />
         ))}
       </ul>
     </Drawer>
