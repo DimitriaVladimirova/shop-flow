@@ -7,6 +7,7 @@ export type CartState = {
   items: CartItem[];
   addItem: (product: Product, quantity: number) => void;
   removeItem: (productId: string) => void;
+  setQuantity: (productId: string, quantity: number) => void;
 };
 
 export const useCartStore = create<CartState>()(
@@ -48,6 +49,15 @@ export const useCartStore = create<CartState>()(
       removeItem: (productId) =>
         set((state) => ({
           items: state.items.filter((item) => item.productId !== productId),
+        })),
+
+      setQuantity: (productId, quantity) =>
+        set((state) => ({
+          items: state.items.map((item) =>
+            item.productId === productId
+              ? { ...item, quantity: Math.min(quantity, item.stock) }
+              : item,
+          ),
         })),
     }),
     {

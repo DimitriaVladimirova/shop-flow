@@ -13,7 +13,6 @@ describe('cart store', () => {
 
   it('adds a new product with the chosen quantity', () => {
     useCartStore.getState().addItem(apples, 2);
-
     const { items } = useCartStore.getState();
 
     expect(items).toHaveLength(1);
@@ -23,7 +22,6 @@ describe('cart store', () => {
   it('increases the quantity when the same product is added again', () => {
     useCartStore.getState().addItem(apples, 2);
     useCartStore.getState().addItem(apples, 1);
-
     const { items } = useCartStore.getState();
 
     expect(items).toHaveLength(1);
@@ -67,5 +65,19 @@ describe('cart store', () => {
     useCartStore.getState().addItem(milk, 1);
 
     expect(selectCount(useCartStore.getState())).toBe(3);
+  });
+
+  it('sets the quantity of an item', () => {
+    useCartStore.getState().addItem(apples, 2);
+    useCartStore.getState().setQuantity(apples.id, 5);
+    const { items } = useCartStore.getState();
+    expect(items[0].quantity).toBe(5);
+  });
+
+  it('does not set the quantity above the stock', () => {
+    useCartStore.getState().addItem(apples, 2);
+    useCartStore.getState().setQuantity(apples.id, 100);
+
+    expect(useCartStore.getState().items[0].quantity).toBe(24);
   });
 });
