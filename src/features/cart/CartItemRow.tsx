@@ -7,9 +7,10 @@ import { Trash } from 'lucide-react';
 
 type CartItemRowProps = {
   item: CartItem;
+  onNavigate?: () => void;
 };
 
-export function CartItemRow({ item }: CartItemRowProps) {
+export function CartItemRow({ item, onNavigate }: CartItemRowProps) {
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
 
@@ -18,7 +19,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
       <img src={item.image} alt="" className="size-28 shrink-0 rounded-lg object-cover" />
       <div className="flex flex-1 flex-col gap-2">
         <h3 className="text-h6 font-bold text-dark ">
-          <Link className="hover:text-primary" to={`/p/${item.slug}`}>
+          <Link className="hover:text-primary" to={`/p/${item.slug}`} onClick={onNavigate}>
             {item.name}
           </Link>
         </h3>

@@ -5,10 +5,11 @@ type DrawerProps = {
   open: boolean;
   onClose: () => void;
   title: string;
+  footer?: ReactNode;
   children: ReactNode;
 };
 
-export function Drawer({ open, onClose, title, children }: DrawerProps) {
+export function Drawer({ open, onClose, title, footer, children }: DrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -45,7 +46,8 @@ export function Drawer({ open, onClose, title, children }: DrawerProps) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
+        {footer && <div className="border-t border-light-gray-1 p-6">{footer}</div>}
       </div>
     </dialog>
   );
