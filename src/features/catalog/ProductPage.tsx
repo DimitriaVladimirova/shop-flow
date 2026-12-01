@@ -13,13 +13,15 @@ import { findGroup } from './findGroup';
 import { Check } from 'lucide-react';
 import { QuantityStepper } from '../../shared/ui/QuantityStepper';
 import { useState } from 'react';
+import { useCartStore } from '../cart/cartStore';
 
 export function ProductPage() {
   const { slug } = useParams();
   const product = useProduct(slug ?? '');
   const groups = useGroups();
-
+  const addItem = useCartStore((state) => state.addItem);
   const [quantity, setQuantity] = useState(1);
+
   if (product.isPending) {
     return (
       <div className="mx-auto max-w-6xl px-6 py-12">
@@ -106,7 +108,9 @@ export function ProductPage() {
                   onChange={setQuantity}
                   disabled={isSoldOut}
                 />
-                <Button disabled={isSoldOut}>{isSoldOut ? 'Sold out' : 'Add to cart'}</Button>
+                <Button disabled={isSoldOut} onClick={() => addItem(item, quantity)}>
+                  {isSoldOut ? 'Sold out' : 'Add to cart'}
+                </Button>
               </div>
               <ul className="flex flex-col gap-2 rounded-xl border border-success bg-success-faded/40 p-4 text-paragraph text-dark">
                 <li className="flex items-center gap-2">
