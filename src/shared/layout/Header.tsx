@@ -25,7 +25,7 @@ export function Header({ actions }: HeaderProps) {
               hello@shopflow.test
             </a>
           </div>
-          <p>Free delivery on orders over €30</p>
+          <p>Free delivery on orders from €30</p>
         </div>
       </div>
       <nav aria-label="Main" className="bg-white">
