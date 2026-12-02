@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
-import { formatPrice } from '../../shared/lib/formatPrice';
 import { Drawer } from '../../shared/ui/Drawer';
 import { CartItemRow } from './CartItemRow';
-import { selectTotal, useCartStore } from './cartStore';
+import { selectCount, selectTotal, useCartStore } from './cartStore';
 import { buttonClasses } from '../../shared/ui/buttonClasses';
 import { EmptyState } from '../../shared/ui/EmptyState';
+import { OrderSummary } from './OrderSummary';
 
 type CartDrawerProps = {
   open: boolean;
@@ -13,8 +13,9 @@ type CartDrawerProps = {
 
 export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const items = useCartStore((state) => state.items);
-  const total = useCartStore(selectTotal);
+  const subtotal = useCartStore(selectTotal);
   const isEmpty = items.length === 0;
+  const count = useCartStore(selectCount);
 
   return (
     <Drawer
@@ -24,11 +25,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
       footer={
         isEmpty ? undefined : (
           <div className="flex flex-col gap-4">
-            <div className="flex justify-between text-h5 font-bold text-dark">
-              <span>Total</span>
-              <span>{formatPrice(total)}</span>
-            </div>
-            <p className="text-small text-second-text">Delivery is calculated at checkout.</p>
+            <OrderSummary itemCount={count} subtotal={subtotal}></OrderSummary>
+
             <Link
               to="/checkout"
               onClick={onClose}
@@ -36,6 +34,13 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             >
               Checkout
             </Link>
+            <button
+              type="button"
+              onClick={onClose}
+              className={buttonClasses({ variant: 'outline', className: 'w-full' })}
+            >
+              Continue shopping
+            </button>
           </div>
         )
       }

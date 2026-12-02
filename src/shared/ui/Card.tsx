@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react';
 import type { Tone } from './tone';
 
-type CardProps = HTMLAttributes<HTMLSpanElement> & {
+type CardProps = HTMLAttributes<HTMLDivElement> & {
   tone?: Tone;
   title?: string;
 };
