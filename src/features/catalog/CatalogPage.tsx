@@ -11,6 +11,7 @@ import { useSearchParams } from 'react-router';
 import { Select } from '../../shared/ui/Select';
 import { useDebouncedValue } from '../../shared/lib/useDebouncedValue';
 import { Input } from '../../shared/ui/Input';
+import { useCartStore } from '../cart/cartStore';
 
 const PAGE_SIZE = 8;
 const GRID_CLASSES = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4';
@@ -25,6 +26,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
   const sort = searchParams.get('sort') ?? '';
   const q = searchParams.get('q') ?? '';
   const debouncedQ = useDebouncedValue(q, 300);
+  const addItem = useCartStore((state) => state.addItem);
   const groups = useGroups();
   const products = useProducts(
     {
@@ -118,6 +120,7 @@ export function CatalogPage({ groupSlug }: CatalogPageProps) {
               key={product.id}
               product={product}
               groupName={findGroup(groups.data, product.groupIds)?.name}
+              onAddToCart={() => addItem(product, 1)}
             />
           ))}
         </div>
