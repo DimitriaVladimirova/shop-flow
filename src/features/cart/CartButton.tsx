@@ -13,7 +13,7 @@ export function CartButton({ onClick }: CartButtonProps) {
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Cart + ${count} ${itemWord}`}
+      aria-label={`Cart, ${count} ${itemWord}`}
       className="relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-dark hover:bg-light-gray-1"
     >
       <ShoppingCart aria-hidden="true" className="size-6" />

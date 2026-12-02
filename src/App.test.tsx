@@ -68,4 +68,17 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { name: 'Red Apples, 1 kg' })).toBeInTheDocument();
   });
+
+  it('updates the cart badge when a product is added', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<App />, { route: '/shop' });
+
+    const addButtons = await screen.findAllByRole('button', { name: 'Add to cart' });
+
+    expect(screen.getByRole('button', { name: 'Cart, 0 items' })).toBeInTheDocument();
+
+    await user.click(addButtons[0]);
+
+    expect(await screen.findByRole('button', { name: 'Cart, 1 item' })).toBeInTheDocument();
+  });
 });
