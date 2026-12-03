@@ -1,15 +1,21 @@
 import type { Product, ProductGroup } from '../shared/types/catalog';
-import { seedGroups, seedProducts } from './seed';
+import { seedGroups, seedProducts, seedUsers } from './seed';
+import type { User } from '../shared/types/auth';
 
 export type Db = {
   products: Product[];
   groups: ProductGroup[];
+  users: DbUser[];
 };
 
-const STORAGE_KEY = 'shopflow-db-2';
+export type DbUser = User & {
+  password: string;
+};
+
+const STORAGE_KEY = 'shopflow-db-3';
 
 function createSeedDb(): Db {
-  return structuredClone({ products: seedProducts, groups: seedGroups });
+  return structuredClone({ products: seedProducts, groups: seedGroups, users: seedUsers });
 }
 
 function load(): Db {
