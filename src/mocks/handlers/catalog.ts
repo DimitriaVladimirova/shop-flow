@@ -1,15 +1,8 @@
 import { delay, http, HttpResponse } from 'msw';
-import { getDb } from './db';
+import { getDb } from '../db';
+import { responseDelay } from '../randomDelay';
 
-export function randomDelay(min = 300, max = 800) {
-  return Math.floor(Math.random() * (max - min + 1) + min);
-}
-
-function responseDelay() {
-  return import.meta.env.MODE === 'test' ? 0 : randomDelay();
-}
-
-export const handlers = [
+export const catalogHandlers = [
   http.get('/api/groups', async () => {
     await delay(responseDelay());
     const db = getDb();

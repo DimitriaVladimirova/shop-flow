@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { randomDelay } from './handlers';
+import { randomDelay } from './randomDelay';
 
 describe('randomDelay', () => {
   it('returns a number between 300 and 800', () => {

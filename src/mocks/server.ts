@@ -1,4 +1,4 @@
-import { handlers } from './handlers';
+import { catalogHandlers } from './handlers/catalog';
 import { setupServer } from 'msw/node';
 
-export const server = setupServer(...handlers);
+export const server = setupServer(...catalogHandlers);
