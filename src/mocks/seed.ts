@@ -1,4 +1,5 @@
 import type { Product, ProductGroup } from '../shared/types/catalog';
+import type { DbUser } from './db';
 
 export const seedGroups: ProductGroup[] = [
   { id: 'g1', slug: 'fruit-vegetables', name: 'Fruit & Vegetables' },
@@ -271,4 +272,9 @@ export const seedProducts: Product[] = [
     groupIds: ['g5', 'g6'],
     type: 'product',
   },
+];
+
+export const seedUsers: DbUser[] = [
+  { id: 'u1', name: 'Demo User', email: 'user@shop.test', role: 'user', password: 'user1234' },
+  { id: 'u2', name: 'Demo Admin', email: 'admin@shop.test', role: 'admin', password: 'admin1234' },
 ];

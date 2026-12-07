@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Product } from '../shared/types/catalog';
+import type { Product } from '../../shared/types/catalog';
 
 function api(path: string) {
   return fetch(new URL(path, window.location.origin));
