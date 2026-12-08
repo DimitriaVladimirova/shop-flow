@@ -1,10 +1,52 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { PageHeader } from '../../shared/layout/PageHeader';
 import { Button } from '../../shared/ui/Button';
 import { Input } from '../../shared/ui/Input';
 import { AuthLayout } from './AuthLayout';
+import { useForm } from 'react-hook-form';
+import { loginSchema, type LoginFormValues } from './schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useAuthStore } from './authStore';
+import { useMutation } from '@tanstack/react-query';
+import { login } from './api';
+import { HttpError } from '../../shared/api/httpClient';
+
+function getLogginErrorMessage(error: Error | null) {
+  if (!error) {
+    return null;
+  }
+
+  if (error instanceof HttpError && error.status === 401) {
+    return 'Wrong email or password';
+  }
+
+  return 'Something went wrong. Please try again.';
+}
 
 export function LoginPage() {
+  const setSession = useAuthStore((state) => state.setSession);
+  const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormValues>({ resolver: zodResolver(loginSchema) });
+
+  const loginMutation = useMutation({
+    mutationFn: login,
+    onSuccess: (data) => {
+      setSession(data.token, data.user);
+      navigate('/', { replace: true });
+    },
+  });
+
+  const serverError = getLogginErrorMessage(loginMutation.error);
+
+  function onSubmit(values: LoginFormValues) {
+    loginMutation.mutate(values);
+  }
+
   return (
     <>
       <PageHeader
@@ -16,7 +58,7 @@ export function LoginPage() {
           promoTitle="Welcome back to ShopFlow"
           promoText="Your orders, live tracking and saved addresses are one step away."
         >
-          <form noValidate className="flex flex-col gap-6">
+          <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
             <h2 className="text-dark text-h3 font-bold">Welcome back</h2>
             <p className="text-paragraph text-second-text">
               Log in to place orders, see your order history and track deliveries live.
@@ -26,9 +68,26 @@ export function LoginPage() {
               type="email"
               placeholder="you@example.com"
               autoComplete="email"
+              error={errors.email?.message}
+              {...register('email')}
             />
-            <Input label="Password *" type="password" autoComplete="current-password" />
-            <Button className="w-full" type="submit">
+            <Input
+              label="Password *"
+              type="password"
+              autoComplete="current-password"
+              error={errors.password?.message}
+              {...register('password')}
+            />
+            {serverError && (
+              <p
+                role="alert"
+                className="rounded-md bg-danger-faded px-4 py-3 text-small text-danger"
+              >
+                {' '}
+                {serverError}
+              </p>
+            )}
+            <Button className="w-full" type="submit" loading={loginMutation.isPending}>
               Log in
             </Button>
             <p className="text-paragraph text-second-text">
