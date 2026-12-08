@@ -5,6 +5,7 @@ import { Layout } from './app/Layout';
 import { ShopPage } from './features/catalog/ShopPage';
 import { NotFoundPage } from './app/NotFoundPage';
 import { ProductPage } from './features/catalog/ProductPage';
+import { LoginPage } from './features/auth/LoginPage';
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Route element={<Layout />}>
         <Route index element={<ShopPage />} />
         <Route path="shop" element={<ShopPage />} />
+        <Route path="login" element={<LoginPage />} />
         <Route path="p/:slug" element={<ProductPage />} />
         <Route path="c/:groupSlug" element={<ShopPage />} />
         <Route path="*" element={<NotFoundPage />} />
