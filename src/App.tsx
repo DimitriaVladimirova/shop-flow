@@ -7,6 +7,7 @@ import { NotFoundPage } from './app/NotFoundPage';
 import { ProductPage } from './features/catalog/ProductPage';
 import { LoginPage } from './features/auth/LoginPage';
 import { RegisterPage } from './features/auth/RegisterPage';
+import { GuestOnly } from './features/auth/GuestOnly';
 
 function App() {
   return (
@@ -14,8 +15,10 @@ function App() {
       <Route element={<Layout />}>
         <Route index element={<ShopPage />} />
         <Route path="shop" element={<ShopPage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegisterPage />} />
+        <Route element={<GuestOnly />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
         <Route path="p/:slug" element={<ProductPage />} />
         <Route path="c/:groupSlug" element={<ShopPage />} />
         <Route path="*" element={<NotFoundPage />} />
