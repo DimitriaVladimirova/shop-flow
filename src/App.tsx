@@ -6,6 +6,7 @@ import { ShopPage } from './features/catalog/ShopPage';
 import { NotFoundPage } from './app/NotFoundPage';
 import { ProductPage } from './features/catalog/ProductPage';
 import { LoginPage } from './features/auth/LoginPage';
+import { RegisterPage } from './features/auth/RegisterPage';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route index element={<ShopPage />} />
         <Route path="shop" element={<ShopPage />} />
         <Route path="login" element={<LoginPage />} />
+        <Route path="register" element={<RegisterPage />} />
         <Route path="p/:slug" element={<ProductPage />} />
         <Route path="c/:groupSlug" element={<ShopPage />} />
         <Route path="*" element={<NotFoundPage />} />

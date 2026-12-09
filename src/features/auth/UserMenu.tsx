@@ -19,13 +19,16 @@ export function UserMenu() {
 
   if (!user) {
     return (
-      <Link
-        to="/login"
-        className="inline-flex items-center gap-2 text-h6 font-bold text-primary hover:underline"
-      >
-        <User className="size-3" aria-hidden="true" />
-        Login / Register
-      </Link>
+      <div className="flex items-center gap-1 text-h6 font-bold text-primary">
+        <Link to="/login" className="inline-flex items-center gap-2 hover:underline">
+          <User className="size-3" aria-hidden="true" />
+          Login
+        </Link>
+        <span aria-hidden="true">/</span>
+        <Link to="/register" className="hover:underline">
+          Register
+        </Link>
+      </div>
     );
   }
 

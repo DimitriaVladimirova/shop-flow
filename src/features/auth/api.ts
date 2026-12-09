@@ -11,10 +11,10 @@ export type LoginInput = { email: string; password: string };
 export type RegisterInput = { name: string; email: string; password: string };
 
 export function login(input: LoginInput): Promise<AuthResponse> {
-  return postJson<AuthResponse>(`/api/auth/login`, input);
+  return postJson<AuthResponse>('/api/auth/login', input);
 }
 
-export function register(input: RegisterInput): Promise<AuthResponse> {
+export function registerAccount(input: RegisterInput): Promise<AuthResponse> {
   return postJson<AuthResponse>('/api/auth/register', input);
 }
 
