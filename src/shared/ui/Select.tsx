@@ -1,6 +1,6 @@
-import { useId, type SelectHTMLAttributes } from 'react';
+import { useId, type ComponentProps } from 'react';
 
-type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
+type SelectProps = ComponentProps<'select'> & {
   label: string;
   hint?: string;
   error?: string;

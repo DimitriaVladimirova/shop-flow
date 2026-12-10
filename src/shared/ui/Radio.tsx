@@ -1,6 +1,6 @@
-import type { InputHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
-type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
+type RadioProps = Omit<ComponentProps<'input'>, 'type'> & {
   label: string;
 };
 
@@ -9,7 +9,7 @@ export function Radio({ label, className = '', ...rest }: RadioProps) {
     <label
       className={`inline-flex cursor-pointer items-center gap-2 text-paragraph text-dark ${className}`}
     >
-      <input type="radio" className="size-4 cursor-pointer accent-primary" {...rest} />
+      <input className="size-4 cursor-pointer accent-primary" {...rest} type="radio" />
       {label}
     </label>
   );
