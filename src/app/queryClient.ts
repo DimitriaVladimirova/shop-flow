@@ -7,13 +7,7 @@ function handleAuthError(error: Error) {
     return;
   }
 
-  const { token, clearSession } = useAuthStore.getState();
-
-  if (!token) {
-    return;
-  }
-
-  clearSession();
+  useAuthStore.getState().clearSession();
 }
 
 function shouldRetry(failureCount: number, error: Error) {
