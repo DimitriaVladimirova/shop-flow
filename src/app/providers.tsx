@@ -1,6 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { HttpError } from '../shared/api/httpClient';
+import { HttpError, setTokenGetter } from '../shared/api/httpClient';
+import { useAuthStore } from '../features/auth/authStore';
+
+setTokenGetter(() => useAuthStore.getState().token);
 
 const queryClient = new QueryClient({
   defaultOptions: {
