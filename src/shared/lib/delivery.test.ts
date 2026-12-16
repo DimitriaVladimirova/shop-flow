@@ -17,4 +17,14 @@ describe('getDeliveryFee', () => {
   it('is free above the threshold', () => {
     expect(getDeliveryFee(3001)).toBe(0.0);
   });
+
+  describe('express', () => {
+    it('charges the express fee under the threshold', () => {
+      expect(getDeliveryFee(2000, 'express')).toBe(499);
+    });
+
+    it('charges the express fee above the threshold', () => {
+      expect(getDeliveryFee(3010, 'express')).toBe(499);
+    });
+  });
 });
