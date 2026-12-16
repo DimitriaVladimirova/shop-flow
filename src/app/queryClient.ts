@@ -30,3 +30,11 @@ export function createQueryClient({ retry = shouldRetry }: Options = {}) {
     },
   });
 }
+
+export function clearCacheOnLogout(queryClient: QueryClient) {
+  return useAuthStore.subscribe((state, previousState) => {
+    if (previousState.token && !state.token) {
+      queryClient.clear();
+    }
+  });
+}
