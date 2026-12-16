@@ -10,6 +10,7 @@ import { useAuthStore } from './authStore';
 import { useMutation } from '@tanstack/react-query';
 import { login } from './api';
 import { HttpError } from '../../shared/api/httpClient';
+import { useRedirectTarget } from './redirect';
 
 function getLogginErrorMessage(error: Error | null) {
   if (!error) {
@@ -26,6 +27,7 @@ function getLogginErrorMessage(error: Error | null) {
 export function LoginPage() {
   const setSession = useAuthStore((state) => state.setSession);
   const navigate = useNavigate();
+  const redirectTo = useRedirectTarget();
 
   const {
     register,
@@ -37,7 +39,7 @@ export function LoginPage() {
     mutationFn: login,
     onSuccess: (data) => {
       setSession(data.token, data.user);
-      navigate('/', { replace: true });
+      navigate(redirectTo, { replace: true });
     },
   });
 

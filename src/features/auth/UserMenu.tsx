@@ -3,9 +3,11 @@ import { useAuthStore } from './authStore';
 import { useMutation } from '@tanstack/react-query';
 import { logout } from './api';
 import { User } from 'lucide-react';
+import { usePermission } from './permissions';
 
 export function UserMenu() {
   const user = useAuthStore((state) => state.user);
+  const canAccessAdmin = usePermission('admin:access');
   const clearSession = useAuthStore((state) => state.clearSession);
   const navigate = useNavigate();
 
@@ -34,6 +36,11 @@ export function UserMenu() {
 
   return (
     <div className="flex items-center gap-3">
+      {canAccessAdmin && (
+        <Link to="/admin" className="text-h6 font-bold text-primary hover:underline">
+          Admin
+        </Link>
+      )}
       <span className="text-h6 font-bold text-dark">{user.name}</span>
 
       <button

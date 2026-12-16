@@ -8,6 +8,10 @@ import { ProductPage } from './features/catalog/ProductPage';
 import { LoginPage } from './features/auth/LoginPage';
 import { RegisterPage } from './features/auth/RegisterPage';
 import { GuestOnly } from './features/auth/GuestOnly';
+import { RequireAuth } from './features/auth/RequireAuth';
+import { ProfilePage } from './features/profile/ProfilePage';
+import { RequirePermission } from './features/auth/RequirePermission';
+import { AdminPage } from './features/admin/AdminPage';
 
 function App() {
   return (
@@ -18,6 +22,13 @@ function App() {
         <Route element={<GuestOnly />}>
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
+        </Route>
+        <Route element={<RequireAuth />}>
+          <Route path="profile" element={<ProfilePage />} />
+
+          <Route element={<RequirePermission permission="admin:access" />}>
+            <Route path="admin" element={<AdminPage />} />
+          </Route>
         </Route>
         <Route path="p/:slug" element={<ProductPage />} />
         <Route path="c/:groupSlug" element={<ShopPage />} />

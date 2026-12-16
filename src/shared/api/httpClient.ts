@@ -8,9 +8,24 @@ export class HttpError extends Error {
   }
 }
 
+let getToken: () => string | null = () => null;
+
+export function setTokenGetter(getter: () => string | null) {
+  getToken = getter;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = new URL(path, window.location.origin);
-  const res = await fetch(url, init);
+
+  const headers = new Headers(init?.headers);
+
+  const token = getToken();
+
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  const res = await fetch(url, { ...init, headers });
 
   if (!res.ok) {
     throw new HttpError(res.status, `Request to ${path} failed with status ${res.status}`);
