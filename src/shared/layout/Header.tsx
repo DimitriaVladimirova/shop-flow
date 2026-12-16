@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { Logo } from './Logo';
 import { Link } from 'react-router';
+import { formatPrice } from '../lib/formatPrice';
+import { FREE_DELIVERY_THRESHOLD } from '../lib/delivery';
 
 type HeaderProps = {
   actions?: ReactNode;
@@ -25,7 +27,7 @@ export function Header({ actions }: HeaderProps) {
               hello@shopflow.test
             </a>
           </div>
-          <p>Free delivery on orders from €30</p>
+          <p>Free delivery on orders from {formatPrice(FREE_DELIVERY_THRESHOLD)}</p>
         </div>
       </div>
       <nav aria-label="Main" className="bg-white">
