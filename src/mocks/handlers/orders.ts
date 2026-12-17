@@ -85,12 +85,47 @@ export const orderHandlers = [
       total,
       status: 'placed',
       createdAt: new Date().toISOString(),
-      idempotencyKey: idempotencyKey,
+      idempotencyKey,
     };
 
     getDb().orders.push(newOrder);
     saveDb();
 
     return HttpResponse.json(toPublicOrder(newOrder), { status: 201 });
+  }),
+
+  http.get('/api/orders', async ({ request }) => {
+    await delay(responseDelay());
+
+    const user = requireUser(request);
+
+    if (user instanceof Response) {
+      return user;
+    }
+
+    const orders = getDb()
+      .orders.filter((order) => order.userId === user.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+    return HttpResponse.json(orders.map(toPublicOrder));
+  }),
+
+  http.get('/api/orders/:id', async ({ request, params }) => {
+    await delay(responseDelay());
+
+    const user = requireUser(request);
+
+    if (user instanceof Response) {
+      return user;
+    }
+
+    const orderId = params.id;
+    const order = getDb().orders.find((o) => o.id === orderId && o.userId === user.id);
+
+    if (!order) {
+      return HttpResponse.json({ message: 'Order not found' }, { status: 404 });
+    }
+
+    return HttpResponse.json(toPublicOrder(order));
   }),
 ];
