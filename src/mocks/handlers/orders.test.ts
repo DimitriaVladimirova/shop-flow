@@ -48,7 +48,7 @@ describe('POST /api/orders', () => {
     expect(order.total).toBe(product.price + 499);
   });
 
-  it('shows 409 for out of stock product', async () => {
+  it('returns 409 for out of stock product', async () => {
     const product = getDb().products[0];
     const stockBefore = product.stock;
 
@@ -86,10 +86,26 @@ describe('POST /api/orders', () => {
     expect(getDb().orders).toHaveLength(1);
     expect(getDb().products[0].stock).toBe(stockBefore - 1);
   });
+
+  it('requires a logged-in user', async () => {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: [{ productId: getDb().products[0].id, quantity: 1 }],
+        address,
+        deliveryMethod: 'standard',
+        idempotencyKey: 'key-guest',
+      }),
+    });
+
+    expect(response.status).toBe(401);
+    expect(getDb().orders).toHaveLength(0);
+  });
 });
 
 describe('GET /api/orders/:id', () => {
-  it("returns 404 for another user's order", async () => {
+  it("returns 404 for another user's orders", async () => {
     const product = getDb().products[0];
     const placed = await placeOrder({
       items: [{ productId: product.id, quantity: 1 }],
@@ -104,7 +120,7 @@ describe('GET /api/orders/:id', () => {
     expect(response.status).toBe(404);
   });
 
-  it('returns 200 for own order', async () => {
+  it('returns 200 for own orders', async () => {
     const product = getDb().products[0];
     const placed = await placeOrder({
       items: [{ productId: product.id, quantity: 1 }],
