@@ -1,6 +1,6 @@
 import { formatPrice } from '../../shared/lib/formatPrice';
 import { Card } from '../../shared/ui/Card';
-import { getDeliveryFee } from './delivery';
+import { getDeliveryFee } from '../../shared/lib/delivery';
 
 type OrderSummaryProps = {
   itemCount: number;
